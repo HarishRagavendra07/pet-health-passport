@@ -1,0 +1,80 @@
+[
+ {
+  "id": "sample-biscuit",
+  "name": "Biscuit",
+  "type": "Dog",
+  "birth": "2021-04-18",
+  "photo": "samples/biscuit.svg",
+  "sample": true,
+  "added": 0,
+  "entries": [
+   {
+    "id": "s1",
+    "kind": "shot",
+    "name": "Rabies",
+    "date": "2024-06-14",
+    "nextDue": "2027-06-14"
+   },
+   {
+    "id": "s2",
+    "kind": "shot",
+    "name": "DHPP",
+    "date": "2025-11-20",
+    "nextDue": "2027-11-20"
+   },
+   {
+    "id": "s3",
+    "kind": "shot",
+    "name": "Bordetella",
+    "date": "2025-10-02",
+    "nextDue": "2026-10-02"
+   },
+   {
+    "id": "s4",
+    "kind": "treatment",
+    "name": "Deworming",
+    "date": "2026-10-05",
+    "nextDue": "2027-01-05"
+   },
+   {
+    "id": "s5",
+    "kind": "shot",
+    "name": "Bordetella",
+    "date": "2024-10-05",
+    "nextDue": "2025-10-05"
+   }
+  ]
+ },
+ {
+  "id": "sample-miso",
+  "name": "Miso",
+  "type": "Cat",
+  "birth": "2023-07-02",
+  "photo": "samples/miso.svg",
+  "sample": true,
+  "added": 1,
+  "entries": [
+   {
+    "id": "m1",
+    "kind": "shot",
+    "name": "FVRCP",
+    "date": "2025-09-15",
+    "nextDue": "2028-09-15"
+   },
+   {
+    "id": "m2",
+    "kind": "shot",
+    "name": "Rabies",
+    "date": "2025-09-15",
+    "nextDue": "2028-09-15"
+   },
+   {
+    "id": "m3",
+    "kind": "treatment",
+    "name": "Flea and tick treatment",
+    "date": "2026-12-12",
+    "nextDue": "2027-03-12"
+   }
+  ]
+ }
+]

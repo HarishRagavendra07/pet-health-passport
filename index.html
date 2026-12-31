@@ -3,84 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- The page may only load things from this app, so records cannot be sent elsewhere. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; form-action 'none'">
+  <!-- The page may only load from this app, so nothing can be sent elsewhere. -->
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline';
+      img-src 'self' blob: data:; font-src 'self' data:; connect-src 'self' blob: data:; form-action 'none'">
+  <meta name="theme-color" content="#14213a">
   <title>Pet health passport</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css">
-  <script type="module" src="app.js"></script>
 </head>
 <body>
-  <p id="problem" class="errors" role="alert" hidden></p>
-
-  <main id="home-view">
-    <h1>Pet health passport</h1>
-    <p>Records stay on this device. Clearing browser data erases them, and there is no backup, so keep your vet papers.</p>
-    <h2>Your pets</h2>
-    <ul id="pet-list"></ul>
-    <h2>Add a pet</h2>
-    <form id="pet-form" novalidate>
-      <label>Pet name <input name="name" maxlength="40" autocomplete="off"></label>
-      <label>Type (dog, cat …) <input name="type" maxlength="40" autocomplete="off"></label>
-      <label>Birth date <input name="birth" type="date"></label>
-      <p class="errors" role="alert"></p>
-      <button>Add pet</button>
-    </form>
-  </main>
-
-  <main id="pet-view" hidden>
-    <button type="button" class="back-home">← All pets</button>
-    <h1 id="pet-title"></h1>
-    <p id="pet-details"></p>
-    <button type="button" id="show-summary">One-page summary</button>
-    <h2>Shots and treatments</h2>
-    <ul id="entry-list"></ul>
-    <h2 id="entry-heading">Add a record</h2>
-    <form id="entry-form" novalidate>
-      <label>Kind
-        <select name="kind">
-          <option value="shot">Shot</option>
-          <option value="treatment">Treatment</option>
-        </select>
-      </label>
-      <label>Name <input name="name" maxlength="60" autocomplete="off"></label>
-      <label>Date given <input name="date" type="date"></label>
-      <label>Next due, from your vet (can be empty) <input name="nextDue" type="date"></label>
-      <p class="errors" role="alert"></p>
-      <button id="save-entry">Save record</button>
-      <button type="button" id="cancel-edit" hidden>Cancel</button>
-    </form>
-  </main>
-
-  <main id="summary-view" hidden>
-    <div class="no-print">
-      <button type="button" id="back-to-pet">← Back</button>
-      <p>To print or save as PDF, use your browser's print button.</p>
-    </div>
-    <div class="paper">
-      <article id="sheet">
-        <header>
-          <div>
-            <h1 id="sheet-title"></h1>
-            <p id="sheet-details"></p>
-            <p id="sheet-date"></p>
-          </div>
-          <figure>
-            <div id="qr"></div>
-            <figcaption id="qr-note"></figcaption>
-          </figure>
-        </header>
-        <section id="late-section">
-          <h2 class="late">OVERDUE shots</h2>
-          <table><tbody id="late-rows"></tbody></table>
-        </section>
-        <section>
-          <h2>History, newest first</h2>
-          <table><tbody id="history-rows"></tbody></table>
-        </section>
-        <p id="left-off"></p>
-      </article>
-    </div>
-  </main>
+  <div id="app"></div>
+  <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

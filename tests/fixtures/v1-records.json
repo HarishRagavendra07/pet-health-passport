@@ -1,0 +1,17 @@
+{
+  "pets": [
+    {
+      "id": "lz1abc-9k2m3n", "name": "Zoë Müller", "type": "Cat", "birth": "2019-02-28",
+      "entries": [
+        { "id": "a1", "kind": "shot", "name": "Leptospirose (rappel) é", "date": "2026-01-10", "nextDue": "2027-01-10" },
+        { "id": "a2", "kind": "shot", "name": "Rabies", "date": "2024-03-01", "nextDue": "2025-03-01" },
+        { "id": "a3", "kind": "treatment", "name": "Deworming", "date": "2026-11-05", "nextDue": "" }
+      ]
+    },
+    { "id": "lz1abd-4p5q6r", "name": "Pip", "type": "Rabbit", "birth": "2023-07-15", "entries": [] },
+    {
+      "id": "lz1abe-7s8t9u", "name": "Rex", "type": "Dog", "birth": "2015-12-01",
+      "entries": [{ "id": "b1", "kind": "shot", "name": "DHPP", "date": "2025-05-05", "nextDue": "2028-05-05" }]
+    }
+  ]
+}

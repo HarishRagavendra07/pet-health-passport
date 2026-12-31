@@ -1,16 +1,43 @@
 {
   "name": "pet-health-passport",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
   "scripts": {
-    "start": "node server.js",
-    "test": "node --test tests/records.test.js && playwright test"
+    "postinstall": "node scripts/copy-reader.mjs",
+    "build": "vite build",
+    "prestart": "npm run build",
+    "start": "vite preview",
+    "check": "svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
+    "test": "npm run check && vitest run && npm run build && playwright test",
+    "samples": "node scripts/make-samples.mjs",
+    "screenshots": "npm run build && node scripts/screenshots.mjs"
   },
   "devDependencies": {
+    "@fontsource/eb-garamond": "6.0.2",
+    "@fontsource/source-sans-3": "6.0.2",
     "@playwright/test": "1.66.1",
+    "@sveltejs/vite-plugin-svelte": "7.4.0",
+    "@tesseract.js-data/eng": "1.0.0",
+    "@types/node": "22.20.8",
+    "@types/pngjs": "6.0.5",
+    "@types/qrcode": "1.5.6",
+    "dexie": "4.4.7",
     "jsqr": "1.4.0",
+    "lucide-static": "1.98.0",
     "pngjs": "7.0.0",
-    "qrcode-generator": "2.0.4"
+    "qrcode": "1.5.4",
+    "svelte": "5.64.0",
+    "svelte-check": "4.8.2",
+    "tesseract.js": "7.0.0",
+    "typescript": "5.9.3",
+    "vite": "8.4.6",
+    "vite-plugin-pwa": "2.0.0",
+    "vitest": "5.1.2",
+    "workbox-build": "7.4.1",
+    "workbox-window": "7.4.1"
   }
 }
