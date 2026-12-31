@@ -12,7 +12,8 @@ read, and get a pet passport that shows what is late.
 - **Every date points back to the paper.** Tap it to see a close-up of where it
   came from.
 - **It says when it is not sure.** A date like 03/04/2026 is marked "Check
-  this", and you choose which day is meant. Nothing is saved until you approve.
+  this", and you choose which day is meant. Lines it does not understand are
+  shown too, so nothing is left out in silence. Nothing is saved until you approve.
 - **Private.** The paper is read on your own device, even with no internet. No
   account, and the photo is never uploaded.
 

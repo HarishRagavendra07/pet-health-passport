@@ -1,12 +1,14 @@
 <!-- The photo of the paper, with the scan line and a mark on each item found. -->
 <script lang="ts">
   import type { ReviewItem } from '../records/review';
+  import type { SkippedLine } from '../scan/parse';
 
-  let { picture, size, scanning = false, items = [], focused = '', onpick }: {
+  let { picture, size, scanning = false, items = [], skipped = [], focused = '', onpick }: {
     picture: string;
     size: { width: number; height: number };
     scanning?: boolean;
     items?: ReviewItem[];
+    skipped?: SkippedLine[];
     focused?: string;
     onpick?: (id: string) => void;
   } = $props();
@@ -30,6 +32,11 @@
         onclick={() => onpick?.(item.id)}></button>
     {/if}
   {/each}
+  {#each skipped as { item: { box } }}
+    <div class="mark missed" aria-hidden="true"
+      style:left={percent(box.x - 6, size.width)} style:top={percent(box.y - 6, size.height)}
+      style:width={percent(box.width + 12, size.width)} style:height={percent(box.height + 12, size.height)}></div>
+  {/each}
   {#if scanning}<div class="beam" data-testid="scan-line"></div>{/if}
   {#if items.length}<div class="beam once"></div>{/if}
 </div>
@@ -41,6 +48,7 @@
   .mark { position: absolute; padding: 0; border: 2px solid var(--gold); border-radius: 4px; cursor: pointer;
     background: rgb(220 197 138 / 22%); animation: found 0.3s both; }
   .mark.doubt { border-color: var(--soon); background: rgb(240 168 30 / 25%); }
+  .mark.missed { box-sizing: border-box; border: 2px dashed var(--late); background: none; cursor: default; }
   .mark.on { border: 3px solid var(--navy); background: rgb(36 55 92 / 18%); }
   .beam { position: absolute; left: 0; right: 0; top: 0; height: 3px; background: #ffe9a8;
     box-shadow: 0 0 14px 6px rgb(255 215 110 / 75%); animation: sweep 1.6s ease-in-out infinite alternate; }

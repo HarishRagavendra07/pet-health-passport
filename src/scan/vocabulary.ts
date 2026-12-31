@@ -4,6 +4,7 @@ import type { Kind } from '../records/types';
 
 const KNOWN: [name: string, kind: Kind, words: RegExp][] = [
   ['Rabies', 'shot', /\brabies\b/i],
+  ['FVRCP', 'shot', /\b(feline distemper|panleuk\w*)\b/i], // before DHPP, the dog's distemper
   ['DHPP', 'shot', /\b(dhpp|da2pp|dhlpp|dapp|distemper|parvo(virus)?)\b/i],
   ['Bordetella', 'shot', /\b(bordetella|kennel cough)\b/i],
   ['Leptospirosis', 'shot', /\b(lepto|leptospirosis)\b/i],
@@ -13,12 +14,15 @@ const KNOWN: [name: string, kind: Kind, words: RegExp][] = [
   ['FeLV', 'shot', /\b(fe[l1i|]{1,2}v|feline leukemia)\b/i],
   ['Flea and tick treatment', 'treatment', /\b(flea|tick)\b/i],
   ['Heartworm prevention', 'treatment', /\bheartworm\b/i],
-  ['Deworming', 'treatment', /\b(de-?worm\w*|wormer)\b/i],
+  ['Deworming', 'treatment', /\b(de-?worm\w*|worm(ing|er)\w*)\b/i],
   ['Dental cleaning', 'treatment', /\bdental\b/i],
 ];
 
+// Flea, tick and worm medicines are often printed by brand. The brand is kept.
+const BRANDS = /\b(simparica|nexgard|bravecto|credelio|frontline|advantix|advocate|stronghold|seresto|heartgard|interceptor|trifexis|drontal|milbemax|milpro|panacur|proheart)\b/i;
+
 // Words that add nothing to the name, such as "Rabies vaccine (3 year)".
-const EXTRA = /\b(vaccine|vaccination|booster|injection|shot|annual|canine|feline|\d[\s-]*(year|yr)s?)\b/gi;
+const EXTRA = /\b(vaccine|vaccination|booster|injection|shot|annual|canine|feline|tablets?|chews?|chewable|\d[\s-]*(year|yr)s?)\b/gi;
 const SAME_THING = /\b(distemper|parvo(virus)?|hepatitis|parainfluenza|kennel cough|lepto|feline leukemia)\b/gi;
 
 export interface NameRead {
@@ -31,6 +35,7 @@ export function readName(printed: string): NameRead {
   const hit = KNOWN.find(([, , words]) => words.test(printed));
   const trimmed = printed.replace(/\s+/g, ' ').trim();
   if (!hit) {
+    if (BRANDS.test(trimmed)) return { name: trimmed, kind: 'treatment', known: true };
     const treatment = /treatment|prevent|medication|tablet/i.test(trimmed);
     return { name: trimmed, kind: treatment ? 'treatment' : 'shot', known: false };
   }

@@ -14,6 +14,8 @@ export interface Doubt {
   reason: string;
   /** Both readings of a date such as 03/04/2025. */
   choices?: string[];
+  /** What the button to accept it says, if not "It is right". */
+  accept?: string;
 }
 
 export interface ReviewItem {
@@ -53,6 +55,13 @@ export function toReview(found: FoundItem, id: string): ReviewItem {
   if (found.nameDoubt === 'faint') doubts.push({ field: 'name', reason: 'The name was hard to read.' });
   doubts.push(...dateDoubt('given', found.given, found.faintDate));
   doubts.push(...dateDoubt('due', found.due, found.faintDate));
+  if (found.dueMissed) {
+    doubts.push({
+      field: 'due',
+      reason: 'The paper seems to give a date here, but it could not be read. Tap Change to type it.',
+      accept: 'There is no date',
+    });
+  }
   return {
     id,
     kind: found.kind,

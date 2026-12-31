@@ -94,6 +94,18 @@ await tab.screenshot({ path: `${root}tests/fixtures/letter.jpg`, type: 'jpeg', q
 await tab.setContent(page(PAPERS['cat-certificate']));
 await tab.addStyleTag({ content: '.paper { transform: rotate(90deg) !important; }' });
 await tab.screenshot({ path: `${root}tests/fixtures/sideways.jpg`, type: 'jpeg', quality: 80 });
+// Papers that are hard to understand: other titles, split dates and unknown lines.
+await tab.setContent(page({ tilt: -3, creased: false, html: `<h1>Riverbend Animal Hospital</h1>
+  <p>Made-up sample &middot; Printed 12/20/2026</p><p>Pet: Otis &nbsp; DOB: 05/02/2020</p>
+  <table><tr><th>Vaccine</th><th>Administered</th><th>Expires</th></tr>
+  <tr><td>Rabies 1 year</td><td>5/22/2026</td><td>5/22/2027</td></tr>
+  <tr><td>Simparica Trio</td><td>11/30/2026</td><td>12/30/2026</td></tr></table>` }));
+await tab.screenshot({ path: `${root}tests/fixtures/expires.jpg`, type: 'jpeg', quality: 80 });
+await tab.setContent(page({ tilt: 2, creased: false, html: `<h1>Northside Vets</h1><p>Made-up sample</p>
+  <p>Kennel cough given 2 September 2026, next due 2 September<br>2027</p>
+  <p>Worming tablet given 1 December 2026, next due 1 March 2027</p>
+  <p>Zylkene capsules given 20 December 2026</p>` }));
+await tab.screenshot({ path: `${root}tests/fixtures/sentences.jpg`, type: 'jpeg', quality: 80 });
 // Bad photos for the tests.
 await tab.setContent(page(PAPERS['clinic-record']));
 await tab.addStyleTag({ content: '.paper { filter: blur(9px); }' });

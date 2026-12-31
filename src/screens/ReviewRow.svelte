@@ -61,7 +61,7 @@
     <button type="button" class="button quiet" onclick={() => (item.removed = false)}>Put it back</button>
   {:else}
     <div class="dates">
-      {#each [['given', 'Given', 'Missing'], ['due', 'Next due', 'None on paper']] as const as [field, label, none]}
+      {#each [['given', 'Given', 'Missing'], ['due', 'Next due', 'None found']] as const as [field, label, none]}
         <button type="button" aria-expanded={closeUp?.field === field} onclick={() => toggleCloseUp(field)}
           aria-label="{label}: {written(item[field], none)}. Show on the paper.">
           <span class="label">{label}</span>
@@ -93,7 +93,7 @@
               {/each}
             {:else}
               <button type="button" class="button" onclick={() => confirmed(doubt.field)}>
-                <Icon name="check" size={16} /> It is right
+                <Icon name="check" size={16} /> {doubt.accept ?? 'It is right'}
               </button>
             {/if}
           </div>

@@ -101,6 +101,43 @@ test('scanning the same paper twice warns, and adds repeats only if asked', asyn
   expect((await saved(page))[0].entries).toHaveLength(once[0].entries.length + 1);
 });
 
+async function readPhoto(page: Page, file: string) {
+  await openScan(page);
+  await upload(page, file);
+  await page.getByRole('button', { name: 'Read this paper' }).click();
+  await expect(found(page)).toBeVisible();
+}
+
+test('other column titles and brand names are understood', async ({ page, app }) => {
+  await openSamplePassport(page, app.url);
+  await readPhoto(page, 'expires.jpg');
+  expect(await readRows(page)).toEqual([
+    row3('Rabies', '22 May 2026', '22 May 2027'),
+    row3('Simparica Trio', '30 Nov 2026', '30 Dec 2026'),
+  ]);
+  await expect(page.getByRole('region', { name: 'Lines not understood' })).toBeHidden();
+});
+
+test('a line that is not understood is shown, and can be added', async ({ page, app }) => {
+  await openSamplePassport(page, app.url);
+  await readPhoto(page, 'sentences.jpg');
+  expect(await readRows(page)).toEqual([
+    row3('Bordetella', '02 Sep 2026', '02 Sep 2027'),
+    row3('Deworming', '01 Dec 2026', '01 Mar 2027'),
+  ]);
+  const missed = page.getByRole('region', { name: 'Lines not understood' });
+  await expect(missed).toContainText('1 line was not understood');
+  await expect(missed).toContainText('Zylkene capsules given 20 December 2026');
+  await missed.getByRole('button', { name: /^Add this line/ }).click();
+  await expect(missed).toBeHidden();
+  const added = row(page, 'Zylkene capsules');
+  await expect(added).toBeFocused();
+  await added.getByRole('button', { name: 'It is right' }).click();
+  await addButton(page).click();
+  await expect(page.getByRole('status')).toContainText('3 records added');
+  expect((await saved(page))[0].entries.map((e: any) => e.name)).toContain('Zylkene capsules');
+});
+
 test('the pet can be changed while checking, without losing the scan', async ({ page, app }) => {
   await openSamplePassport(page, app.url);
   const before = await saved(page);

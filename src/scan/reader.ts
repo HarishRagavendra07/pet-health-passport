@@ -2,15 +2,14 @@
 // Everything happens in the browser. The text reader's files come from this app.
 import { createWorker, PSM, type Worker } from 'tesseract.js';
 import { cleanForReading, crop, enlarge, findSheet, findTilt, openPhoto, rotate, ScanProblem, sharpness } from './image';
-import { parseLines, type FoundItem, type Line } from './parse';
+import { parseLines, type Line, type Reading } from './parse';
 
 // Below this the photo is blank or too blurry to read (sharp print scores far higher).
 const SHARP_ENOUGH = 18;
 
-export interface ScanResult {
+export interface ScanResult extends Reading {
   /** The straightened and trimmed photo. The boxes of the items are positions on it. */
   paper: HTMLCanvasElement;
-  items: FoundItem[];
 }
 
 export interface ScanHooks {
@@ -84,13 +83,13 @@ export async function scanPhoto(file: Blob, turns: number, hooks: ScanHooks): Pr
     worker = await startReader(hooks.onProgress);
     hooks.signal.throwIfAborted();
     const lines = await readLines(worker, paper);
-    const items = parseLines(lines);
-    if (!items.length) {
+    const reading = parseLines(lines);
+    if (!reading.items.length && !reading.skipped.length) {
       throw new ScanProblem(
         'No shots or treatments with dates were found. If the paper is sideways, turn it and try again. You can also type records by hand.',
       );
     }
-    return { paper, items };
+    return { paper, ...reading };
   } catch (error) {
     if (error instanceof ScanProblem || hooks.signal.aborted) throw error;
     console.error(error);

@@ -6,6 +6,7 @@
   import { headline } from '../records/rules';
   import type { Entry, Pet } from '../records/types';
   import { cutClippings, openPhoto, rotate, ScanProblem } from '../scan/image';
+  import type { SkippedLine } from '../scan/parse';
   import { scanPhoto } from '../scan/reader';
   import { announce } from '../ui/arrival';
   import Icon from '../ui/Icon.svelte';
@@ -31,6 +32,7 @@
   let progress = $state(0);
   let paper = $state.raw<HTMLCanvasElement>();
   let items = $state<ReviewItem[]>([]);
+  let skipped = $state.raw<SkippedLine[]>([]);
   let focused = $state('');
   let saving = $state(false);
   let tried = $state(false);
@@ -108,6 +110,7 @@
       if (control.signal.aborted) return;
       paper = result.paper;
       items = result.items.map((found) => toReview(found, newId()));
+      skipped = result.skipped;
       tried = false;
       step = 'review';
       await tick();
@@ -133,6 +136,14 @@
     const row = document.getElementById(`item-${id}`);
     row?.scrollIntoView({ block: 'nearest', behavior: stillness() ? 'auto' : 'smooth' });
     row?.focus({ preventScroll: true });
+  }
+
+  async function useLine(line: SkippedLine) {
+    const item = toReview(line.item, newId());
+    skipped = skipped.filter((other) => other !== line);
+    items.push(item);
+    await tick();
+    focusItem(item.id);
   }
 
   async function add() {
@@ -228,7 +239,7 @@
     <div class="left">
       {#if picture}
         <PaperView bind:this={paperView} {picture} {size} scanning={step === 'reading'}
-          {items} {focused} onpick={focusItem} />
+          {items} {skipped} {focused} onpick={focusItem} />
       {/if}
     </div>
 
@@ -259,6 +270,22 @@
               focused={focused === check.item.id} onfocus={() => (focused = check.item.id)} />
           {/each}
         </ol>
+
+        {#if skipped.length}
+          <section class="page stack skipped" aria-label="Lines not understood">
+            <h3><Icon name="triangle-alert" size={18} /> {skipped.length} {skipped.length === 1 ? 'line was' : 'lines were'} not understood</h3>
+            <p class="muted">They are marked with a dashed line on your paper. If one is a shot or treatment, add it here.</p>
+            <ul class="lines">
+              {#each skipped as line (line)}
+                <li>
+                  <span>“{line.text}”</span>
+                  <button type="button" class="button" onclick={() => useLine(line)}
+                    aria-label="Add this line: {line.text}"><Icon name="plus" size={16} /> Add this line</button>
+                </li>
+              {/each}
+            </ul>
+          </section>
+        {/if}
 
         <div class="page stack finish">
           {#if blocked.length}
@@ -295,6 +322,13 @@
   .turn { max-width: 34rem; width: 100%; margin: 0 auto; text-align: center; }
   .work { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; align-items: start; }
   ol { list-style: none; margin: 0; padding: 0; gap: 0.6rem; }
+  .skipped { border-left: 5px solid var(--late); }
+  .skipped h3 { display: flex; align-items: center; gap: 0.4rem; margin: 0; }
+  .lines { grid-template-columns: minmax(0, 1fr); }
+  .lines li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem;
+    border-top: 1px solid var(--line); padding-top: 0.6rem; }
+  .lines span { flex: 1 1 14rem; font-size: 1rem; overflow-wrap: anywhere; }
+  .lines .button { width: auto; height: auto; display: inline-flex; padding: 0.4rem 0.8rem; }
   .found-head { display: grid; gap: 0.5rem; }
   progress { appearance: none; width: 100%; height: 0.6rem; border: 0; border-radius: 9px; overflow: hidden; background: var(--line); }
   progress::-webkit-progress-bar { background: var(--line); }
