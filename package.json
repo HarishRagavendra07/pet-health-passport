@@ -1,0 +1,16 @@
+{
+  "name": "pet-health-passport",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/records.test.js && playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "jsqr": "1.4.0",
+    "pngjs": "7.0.0",
+    "qrcode-generator": "2.0.4"
+  }
+}

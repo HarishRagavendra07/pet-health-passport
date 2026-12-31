@@ -1,0 +1,35 @@
+[hidden] { display: none !important; }
+body { font-family: system-ui, sans-serif; line-height: 1.4; margin: 0; padding: 1rem; }
+main { max-width: 40rem; margin: 0 auto; }
+form label { display: block; margin-bottom: 0.6rem; }
+input, select { display: block; font: inherit; padding: 0.3rem; width: 100%; max-width: 20rem; box-sizing: border-box; }
+button { font: inherit; padding: 0.3rem 0.8rem; margin: 0.15rem; }
+li { margin-bottom: 0.5rem; overflow-wrap: anywhere; }
+.errors { color: #b00020; white-space: pre-line; }
+.late { color: #b00020; }
+.badge { background: #b00020; color: white; font-weight: bold; padding: 0 0.3rem; border-radius: 3px; margin-left: 0.4rem; }
+
+/* The summary looks the same on screen and on paper, so app.js can measure
+   it on screen and know that it fits on one A4 or Letter page. */
+#summary-view { max-width: none; }
+.paper { overflow-x: auto; }
+#sheet { width: 186mm; margin: 0 auto; font: 10pt/1.3 system-ui, sans-serif; overflow-wrap: anywhere; }
+#sheet header { display: flex; justify-content: space-between; gap: 5mm; }
+#sheet h1 { font-size: 16pt; margin: 0 0 2mm; }
+#sheet h2 { font-size: 12pt; margin: 3mm 0 1mm; }
+#sheet p { margin: 1mm 0; }
+#sheet figure { margin: 0; width: 50mm; flex: none; text-align: center; font-size: 8pt; }
+#qr svg { width: 50mm; height: 50mm; display: block; }
+#sheet table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+#sheet td { border-bottom: 1px solid #bbb; padding: 0.8mm 1mm; vertical-align: top; }
+#sheet td:first-child, #sheet td:last-child { overflow-wrap: normal; }
+#sheet td:first-child { width: 24mm; }
+#sheet td:last-child { width: 64mm; }
+
+@page { margin: 10mm; }
+@media print {
+  body { padding: 0; }
+  .no-print { display: none; }
+  .paper { overflow: visible; }
+  .badge, .late { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
