@@ -37,7 +37,7 @@ jobs:
     needs: tests
     if: needs.tests.outputs.site == 'yes' && github.event.repository.visibility == 'public'
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 65
     permissions:
       pages: write
       id-token: write
@@ -45,5 +45,16 @@ jobs:
       name: github-pages
       url: ${{ steps.publish.outputs.page_url }}
     steps:
+      - name: Wait until the owner turns GitHub Pages on
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for try in $(seq 180); do
+            source=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type 2>/dev/null || true)
+            if [ "$source" = workflow ]; then exit 0; fi
+            sleep 20
+          done
+          echo "In Settings, Pages, choose GitHub Actions as the source. Then run this again."
+          exit 1
       - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
         id: publish

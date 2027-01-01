@@ -21,7 +21,8 @@ read, and get a pet passport that shows what is late.
 
 ## Try the demo (30 seconds)
 
-Start the app (see below). Biscuit, a made-up dog, is already there.
+[Open the online demo](https://harishragavendra07.github.io/pet-health-passport/), or start
+the app on your computer (see below). Biscuit, a made-up dog, is already there.
 
 1. Tap **Scan a vet paper** and pick the **Clinic record** sample.
 2. Tap a date to see it up close. For the item marked **Check this**, choose the
@@ -70,7 +71,7 @@ That is how it finds your records. To use another port: `PORT=9000 npm start`.
   scans it can read it.
 - Records stay in this browser. **Clearing its data erases them. There is no
   backup**, so keep your vet papers.
-- There are no reminders, and the app is not online. It runs from your computer.
+- There are no reminders.
 
 ## Test it
 
