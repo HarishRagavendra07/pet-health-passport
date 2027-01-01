@@ -1,8 +1,10 @@
 # Added by the Project builder agent. GitHub runs the project's tests after every upload.
+# It also makes the online demo each time, but publishes it only if this repo is public.
 name: Tests
 on:
   push:
     branches: [main]
+  public: # the moment the owner makes the repo public
   workflow_dispatch:
 permissions:
   contents: read
@@ -10,6 +12,8 @@ jobs:
   tests:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    outputs:
+      site: ${{ steps.site.outputs.made }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -18,3 +22,28 @@ jobs:
         with:
           node-version: 22
       - run: bash test.sh
+      - name: Make the online demo
+        id: site
+        if: hashFiles('site.sh') != ''
+        run: |
+          bash site.sh
+          test -f site/index.html
+          echo "made=yes" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        if: steps.site.outputs.made == 'yes' && github.event.repository.visibility == 'public'
+        with:
+          path: site
+  publish:
+    needs: tests
+    if: needs.tests.outputs.site == 'yes' && github.event.repository.visibility == 'public'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        id: publish
